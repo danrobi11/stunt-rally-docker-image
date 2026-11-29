@@ -18,6 +18,18 @@ RUN dnf install -y --setopt=install_weak_deps=False \
     libXrandr \
     libXinerama \
     libXxf86vm \
+    libXt \
+    libXaw \
+    libXScrnSaver \
+    libbsd \
+    libpng \
+    libwebp \
+    lcms2 \
+    openjpeg \
+    libxkbcommon \
+    libwayland-cursor \
+    libwayland-egl \
+    pulseaudio-libs \
     openal-soft \
     wget \
     xz \
