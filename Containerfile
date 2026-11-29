@@ -24,8 +24,10 @@ RUN dnf install -y --setopt=install_weak_deps=False \
     tar \
     && dnf clean all
 
-RUN wget --tries=5 --timeout=60 -O /tmp/StuntRally-3.3-Linux.txz \
-        https://sourceforge.net/projects/stuntrally/files/3.3/StuntRally-3.3-Linux.txz/download \
+RUN echo "downloading StuntRally-3.3-Linux.txz" \
+    && stdbuf -oL -eL wget --progress=dot:mega --tries=5 --timeout=60 \
+        -O /tmp/StuntRally-3.3-Linux.txz \
+        https://downloads.sourceforge.net/project/stuntrally/3.3/StuntRally-3.3-Linux.txz \
     && magic=$(head -c 2 /tmp/StuntRally-3.3-Linux.txz | od -An -tx1 | tr -d ' \n') \
     && case "$magic" in \
          fd37|1f8b) ;; \

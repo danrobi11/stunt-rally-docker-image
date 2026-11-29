@@ -8,6 +8,10 @@ on:
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
+concurrency:
+  group: stunt-rally-image
+  cancel-in-progress: true
+
 permissions:
   contents: read
   packages: write
